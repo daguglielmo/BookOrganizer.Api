@@ -7,7 +7,9 @@
  *              translation of comments into info on swagger page
  * ***************************************************************************/
 
+using BookOrganizer.Api.Data;
 using BookOrganizer.Api.Models;
+using BookOrganizer.Api.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,15 +22,14 @@ namespace BookOrganizer.Api.Controllers
     [Route("api/[controller]")]
     public class AuthorController : ControllerBase
     {
-        private readonly ILibraryContext _context;
-
+        private readonly ILibraryContract _context;
         /// <summary>
         /// Configure the context 
         /// </summary>
         /// <param name="context"></param>
-        public AuthorController()
+        public AuthorController(AudiobookOrganizerContext context)
         {
-            _context = new AudiobookOrganizerContext();
+            _context = context;
         }
 
         /// <summary>
@@ -73,7 +74,7 @@ namespace BookOrganizer.Api.Controllers
         {
             if (id != author.OrganizerAuthorId)
             {
-                return BadRequest("Book ID doesn't match ID in request");
+                return BadRequest("Author ID doesn't match ID in request");
             }
 
             var authorToUpdate = await _context.Authors.FindAsync(id);

@@ -4,7 +4,9 @@
  * Description: BookPath controller file created to allow the fetching of data 
  *              from the BookPath table. 
  * ***************************************************************************/
+using BookOrganizer.Api.Data;
 using BookOrganizer.Api.Models;
+using BookOrganizer.Api.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,16 +18,19 @@ namespace BookOrganizer.Api.Controllers
     /// <remarks>
     /// Configure the context 
     /// </remarks>
-    /// <param name="context"></param>
     [ApiController]
     [Route("api/[controller]")]
     public class BookPathController : ControllerBase
     {
         private readonly AudiobookOrganizerContext _context;
 
-        public BookPathController()
+        /// <summary>
+        /// Basic constructor for bookPathController
+        /// </summary>
+        /// <param name="context"></param>
+        public BookPathController(AudiobookOrganizerContext context)
         {
-            _context = new AudiobookOrganizerContext();
+            _context = context;
         }
 
         /// <summary>

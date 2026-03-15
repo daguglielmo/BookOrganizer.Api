@@ -5,7 +5,9 @@
  *              from the Book table. 
  * ***************************************************************************/
 
+using BookOrganizer.Api.Data;
 using BookOrganizer.Api.Models;
+using BookOrganizer.Api.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -19,15 +21,14 @@ namespace BookOrganizer.Api.Controllers
     [Route("api/[controller]")]
     public class BookController : ControllerBase
     {
-        private readonly ILibraryContext _context;
+        private readonly ILibraryContract _context;
         /// <summary>
         /// Configure the context 
         /// </summary>
         /// <param name="context"></param>
-        //public BookController(AudiobookOrganizerContext context)
-        public BookController()
+        public BookController(AudiobookOrganizerContext context)
         {
-            _context = new AudiobookOrganizerContext();
+            _context = context;
         }
 
         /// <summary>

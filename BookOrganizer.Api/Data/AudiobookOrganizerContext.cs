@@ -1,15 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using BookOrganizer.Api.Models;
+using BookOrganizer.Api.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookOrganizer.Api.Models;
+namespace BookOrganizer.Api.Data;
 
-public partial class AudiobookOrganizerContext : DbContext, ILibraryContext
+public partial class AudiobookOrganizerContext : DbContext, ILibraryContract
 {
-    public AudiobookOrganizerContext()
-    {
-    }
-
     public AudiobookOrganizerContext(DbContextOptions<AudiobookOrganizerContext> options)
         : base(options)
     {
@@ -21,16 +19,22 @@ public partial class AudiobookOrganizerContext : DbContext, ILibraryContext
 
     public virtual DbSet<BookPath> BookPaths { get; set; }
 
+    public virtual DbSet<FilePath> FilePaths { get; set; }
+
     public async Task<int> SaveChangesAsync()
     {
         return await base.SaveChangesAsync();
     }
 
+    /// <summary>
+    /// only used in case dbcontext options are not configured
+    /// </summary>
+    /// <param name="optionsBuilder"></param>
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlServer(System.Environment.GetEnvironmentVariable("ConnectionString"));
+            optionsBuilder.UseSqlServer(Environment.GetEnvironmentVariable("ConnectionString"));
         }
     }
 
@@ -75,6 +79,14 @@ public partial class AudiobookOrganizerContext : DbContext, ILibraryContext
         modelBuilder.Entity<BookPath>(entity =>
         {
             entity.HasKey(e => e.PathId);
+        });
+
+        modelBuilder.Entity<FilePath>(entity =>
+        {
+            entity.HasKey(e => e.FilePathId);
+
+            entity.Property(e => e.Path)
+                .HasMaxLength(260);
         });
 
         OnModelCreatingPartial(modelBuilder);
