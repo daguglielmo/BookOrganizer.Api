@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="BookOrganizerAPI.Test"/>
+    <InternalsVisibleTo Include="BookOrganizerAPI.Test" />
   </ItemGroup>
 
 </Project>

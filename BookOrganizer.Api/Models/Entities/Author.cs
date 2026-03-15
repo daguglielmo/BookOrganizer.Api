@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace BookOrganizer.Api.Models;
+namespace BookOrganizer.Api.Models.Entities;
 
 public partial class Author
 {
